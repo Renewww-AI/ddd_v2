@@ -8,293 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{
-  --ink:#231e1c;          /* deep warm charcoal (from current site) */
-  --ink-2:#3a3330;
-  --paper:#ffffff;
-  --sand:#f8f6f1;         /* current site background */
-  --blush:#f3e6de;        /* current site secondary */
-  --clay:#bb907a;         /* current site primary */
-  --ember:#ec8855;        /* current site accent */
-  --muted:#77706b;
-  --line:rgba(35,30,28,.12);
-  --radius:14px;
-  --gutter:clamp(16px,4vw,56px);
-  --max:1320px;
-  --sans:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --serif:"Inter Tight",system-ui,sans-serif;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:var(--sans);color:var(--ink);background:var(--paper);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-img{display:block;max-width:100%}
-a{color:inherit;text-decoration:none}
-.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
-.eyebrow{display:inline-block;font-size:13px;font-weight:500;letter-spacing:.02em}
-.serif-i{font-weight:400}
-
-/* buttons */
-.btn{display:inline-flex;align-items:center;gap:.6em;height:44px;padding:0 20px;border-radius:999px;font-size:14px;font-weight:500;white-space:nowrap;transition:background .25s,color .25s,border-color .25s,transform .25s}
-.btn svg{width:14px;height:14px;transition:transform .25s}
-.btn:hover svg{transform:translateX(3px)}
-.btn-light{background:#fff;color:var(--ink)}
-.btn-light:hover{background:var(--blush)}
-.btn-ghost{border:1px solid rgba(255,255,255,.7);color:#fff}
-.btn-ghost:hover{background:#fff;color:var(--ink)}
-.btn-dark{background:var(--ink);color:#fff}
-.btn-dark:hover{background:var(--clay)}
-.btn-clay{background:var(--clay);color:#fff}
-.btn-clay:hover{background:var(--ink)}
-.btn-line{border:1px solid var(--line);color:var(--ink)}
-.btn-line:hover{border-color:var(--ink)}
-
-/* announcement */
-.announce{background:var(--blush);color:var(--ink);font-size:13px;text-align:center;padding:9px var(--gutter);position:relative;z-index:30}
-.announce a{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
-.announce .tag{background:var(--ink);color:#fff;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:4px}
-.announce u{text-underline-offset:3px}
-
-/* header */
-.header{position:absolute;left:0;right:0;top:38px;z-index:20;transition:background .35s,top .35s}
-.header .wrap{display:flex;align-items:center;justify-content:space-between;height:84px;gap:24px}
-.logo img{height:38px;width:auto}
-.nav{display:flex;gap:4px;background:rgba(35,30,28,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:999px;padding:5px}
-.nav a{color:#fff;font-size:14px;padding:7px 14px;border-radius:999px;transition:background .2s}
-.nav a:hover,.nav a[aria-current]{background:rgba(255,255,255,.16)}
-.header-cta{display:flex;align-items:center;gap:18px}
-.header-cta .link{color:#fff;font-size:14px}
-.header.is-fixed{position:fixed;top:0;background:rgba(35,30,28,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-.header.is-fixed .wrap{height:70px}
-.header.is-fixed .nav{background:transparent}
-.menu-btn{display:none;width:44px;height:44px;border-radius:50%;background:#fff;border:0;cursor:pointer;align-items:center;justify-content:center}
-.menu-btn span,.menu-btn span::before,.menu-btn span::after{display:block;width:18px;height:1.5px;background:var(--ink);position:relative;transition:transform .3s}
-.menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0}
-.menu-btn span::before{top:-6px}.menu-btn span::after{top:6px}
-.drawer{position:fixed;inset:0;background:var(--ink);z-index:40;display:flex;flex-direction:column;padding:24px var(--gutter);transform:translateY(-100%);transition:transform .45s cubic-bezier(.7,0,.2,1)}
-.drawer.open{transform:none}
-.drawer-top{display:flex;justify-content:space-between;align-items:center;height:60px}
-.drawer-close{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:none;color:#fff;font-size:22px;cursor:pointer}
-.drawer nav{display:flex;flex-direction:column;margin-top:40px}
-.drawer nav a{color:#fff;font-size:34px;line-height:1.25;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.1);letter-spacing:-.02em}
-
-/* hero */
-.hero{position:relative;min-height:100svh;min-height:760px;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--ink)}
-.hero-media{position:absolute;inset:0}
-.hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos)}
-.hs{position:absolute;inset:0;--pos:60% 35%;overflow:hidden}
-.hs.ready{animation:heroDrift 16s ease-out both}
-@keyframes heroDrift{from{transform:scale(1.08)}to{transform:scale(1)}}
-/* rotating hero: each photo has its own entrance and plays it over the previous one; waits for the photo to decode */
-.hs:not(.ready) img{opacity:0}
-.ready.fx-zoom img{animation:fxZoom 2.6s cubic-bezier(.2,.7,.2,1) both}
-@keyframes fxZoom{from{opacity:0;transform:scale(1.25);filter:brightness(.35)}}
-.ready.fx-curtain img{animation:fxCurtain 1.7s cubic-bezier(.77,0,.18,1) both}
-@keyframes fxCurtain{from{clip-path:inset(0 0 0 100%);transform:scale(1.18)}to{clip-path:inset(0 0 0 0);transform:scale(1)}}
-.ready.fx-iris img{animation:fxIris 2.2s cubic-bezier(.6,0,.2,1) both}
-@keyframes fxIris{from{clip-path:circle(0% at 72% 38%);filter:saturate(0)}60%{filter:saturate(.6)}to{clip-path:circle(150% at 72% 38%);filter:saturate(1)}}
-.ready.fx-blinds img{clip-path:inset(0 calc(100% - (var(--k) + 1) * 12.5% - 1px) 0 calc(var(--k) * 12.5% - 1px));animation:fxBlindDown 1.2s cubic-bezier(.7,0,.2,1) both;animation-delay:calc(var(--k) * 75ms)}
-.ready.fx-blinds img:nth-child(even){animation-name:fxBlindUp}
-@keyframes fxBlindDown{from{transform:translateY(-100%)}}
-@keyframes fxBlindUp{from{transform:translateY(100%)}}
-.ready.fx-focus img{animation:fxFocus 2.4s ease-out both}
-@keyframes fxFocus{from{opacity:0;filter:blur(28px) brightness(1.35);transform:scale(1.1)}40%{opacity:1}}
-.ready.fx-slant img{animation:fxSlant 1.8s cubic-bezier(.77,0,.18,1) both}
-@keyframes fxSlant{from{clip-path:polygon(0 0,0 0,-30% 100%,0 100%);transform:translateX(-6%)}to{clip-path:polygon(0 0,130% 0,100% 100%,0 100%);transform:none}}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(25,20,18,.72) 0%,rgba(25,20,18,.35) 45%,rgba(25,20,18,0) 75%),linear-gradient(0deg,rgba(25,20,18,.6) 0%,rgba(25,20,18,0) 45%)}
-.hero .wrap{position:relative;z-index:2;padding-bottom:clamp(56px,9vh,110px)}
-.hero .eyebrow{border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:4px 14px;margin-bottom:22px}
-.hero h1{font-weight:400;font-size:clamp(46px,7.4vw,104px);line-height:.98;letter-spacing:-.045em;max-width:11ch}
-.hero p{max-width:520px;font-size:17px;line-height:1.55;margin:26px 0 30px;color:rgba(255,255,255,.88)}
-.hero-ctas{display:flex;gap:10px;flex-wrap:wrap}
-.hero-scroll{position:absolute;right:var(--gutter);bottom:clamp(56px,9vh,110px);z-index:2;display:flex;align-items:center;gap:12px;font-size:13px;color:rgba(255,255,255,.8)}
-.hero-scroll i{width:1px;height:56px;background:rgba(255,255,255,.4);position:relative;overflow:hidden}
-.hero-scroll i::after{content:"";position:absolute;left:0;top:-50%;width:1px;height:50%;background:#fff;animation:drip 2.2s infinite}
-@keyframes drip{to{top:100%}}
-
-/* statement */
-.statement{padding:clamp(80px,12vw,150px) 0;text-align:center;border-bottom:1px solid var(--line)}
-.statement h2{font-weight:400;font-size:clamp(32px,4.6vw,64px);line-height:1.08;letter-spacing:-.035em;margin:0 auto}
-.statement h2 em{font-style:normal;color:var(--clay)}
-.statement h2 .ln{display:block}
-.statement h2 .ln{white-space:nowrap}
-@media (max-width:699px){.statement h2{font-size:5.6vw}}
-
-/* story */
-.story{padding:clamp(70px,9vw,120px) 0}
-.story .grid{display:grid;grid-template-columns:5fr 7fr;gap:clamp(32px,6vw,96px);align-items:start}
-.story-label{font-size:14px;font-weight:500;margin-bottom:32px}
-.collage{position:relative;aspect-ratio:4/4.4}
-.collage figure{position:absolute;overflow:hidden;border-radius:var(--radius)}
-.collage figure img{width:100%;height:100%;object-fit:cover}
-.collage .c1{left:0;top:0;width:78%;height:66%}
-.collage .c2{right:0;bottom:0;width:62%;height:42%;border:6px solid #fff;box-shadow:0 20px 50px rgba(35,30,28,.18)}
-.collage .c2 img{object-position:60% 50%}
-.reveal-text{font-size:clamp(22px,2.3vw,32px);line-height:1.32;letter-spacing:-.02em}
-.reveal-text p+p{margin-top:1.1em}
-.reveal-text .w{color:rgba(35,30,28,.18);transition:color .3s}
-.reveal-text .w.on{color:var(--ink)}
-.reveal-text strong{font-weight:500}
-.story .btn{margin-top:40px}
-
-/* stats */
-.stats{position:relative;padding:clamp(90px,12vw,170px) 0;text-align:center;overflow:hidden;background:var(--sand);display:flex;flex-direction:column;justify-content:center;min-height:calc(min(960px,94vw) * 610 / 975 + 100px)}
-.stats::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(187,144,122,.22) 1.4px,transparent 1.5px);background-size:14px 14px;-webkit-mask-image:radial-gradient(ellipse 70% 65% at 50% 50%,#000 20%,transparent 70%);mask-image:radial-gradient(ellipse 70% 65% at 50% 50%,#000 20%,transparent 70%)}
-.us-map{position:absolute;left:50%;top:50%;width:min(960px,94vw);aspect-ratio:975/610;transform:translate(-50%,-50%);pointer-events:none}
-.us-map>img:first-child{width:100%;height:100%;opacity:0;transition:opacity 1.4s ease}
-.stats.in .us-map>img:first-child{opacity:.14}
-.pin{position:absolute;width:22px;opacity:0;transform:translate(-50%,-130%);transition:opacity .6s,transform .6s}
-.stats.in .pin{opacity:1;transform:translate(-50%,-100%)}
-.stats .wrap{position:relative}
-.stats h2{font-weight:400;font-size:clamp(64px,11vw,168px);line-height:.9;letter-spacing:-.06em}
-.stats .sub{font-size:17px;margin:20px auto 0;max-width:46ch;color:var(--ink-2)}
-.stat-row{display:flex;justify-content:center;gap:clamp(24px,6vw,90px);margin-top:56px;flex-wrap:wrap}
-.stat-row div{text-align:center}
-.stat-row b{display:block;font-weight:400;font-size:clamp(34px,4vw,52px);letter-spacing:-.04em;line-height:1}
-.stat-row > div > span{font-size:14px;color:var(--muted)}
-
-/* impact band */
-.band{position:relative;color:#fff;text-align:center;padding:clamp(90px,11vw,150px) 0;overflow:hidden}
-.band-bg{position:absolute;inset:-12% 0;background:url(assets/img/girls-carrying-water.jpg) center 40%/cover;will-change:transform}
-.band::after{content:"";position:absolute;inset:0;background:rgba(25,20,18,.42)}
-.band .wrap{position:relative;z-index:2}
-.band h2{font-weight:400;font-size:clamp(36px,5vw,68px);line-height:1.02;letter-spacing:-.04em;max-width:16ch;margin:0 auto}
-.report-card{display:grid;grid-template-columns:1fr 1.15fr;max-width:760px;margin:48px auto;background:#fff;color:var(--ink);border-radius:20px;overflow:hidden;text-align:left;box-shadow:0 30px 80px rgba(0,0,0,.25)}
-.report-card figure{min-height:300px}
-.report-card figure img{width:100%;height:100%;object-fit:cover}
-.report-card .body{padding:clamp(24px,3.2vw,40px);display:flex;flex-direction:column;justify-content:center;gap:14px}
-.report-card .eyebrow{color:var(--clay);font-weight:600;text-transform:uppercase;letter-spacing:.1em;font-size:12px}
-.report-card h3{font-weight:500;font-size:clamp(24px,2.4vw,30px);line-height:1.12;letter-spacing:-.025em}
-.report-card p{font-size:15px;color:var(--ink-2)}
-.report-card .btn{align-self:flex-start;margin-top:6px}
-.band .tagline{font-size:clamp(34px,4.6vw,60px);letter-spacing:-.04em;line-height:1}
-
-/* advances (cards) */
-.advance{padding:clamp(80px,10vw,130px) 0 clamp(60px,8vw,100px)}
-.split-head{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,6vw,96px);align-items:start;margin-bottom:56px}
-.split-head h2{font-weight:400;font-size:clamp(32px,3.6vw,48px);line-height:1.06;letter-spacing:-.035em}
-.split-head p{font-size:16px;color:var(--ink-2)}
-.split-head p+p{margin-top:14px}
-.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.qcard{position:relative;aspect-ratio:3/3.7;border-radius:var(--radius);overflow:hidden;color:#fff;isolation:isolate}
-.qcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-.qcard::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(25,20,18,.55) 0%,rgba(25,20,18,0) 35%,rgba(25,20,18,0) 45%,rgba(25,20,18,.85) 100%);transition:background .5s}
-.qcard:hover img{transform:scale(1.05)}
-.qcard .num{position:absolute;top:18px;left:20px;font-size:13px;opacity:.8}
-.qcard h3{position:absolute;top:42px;left:20px;right:20px;font-weight:500;font-size:clamp(19px,1.7vw,23px);line-height:1.2;letter-spacing:-.02em}
-.qcard .ans{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(255,255,255,.14);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:10px;padding:14px 16px}
-.qcard .ans summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:500}
-.qcard .ans summary::-webkit-details-marker{display:none}
-.qcard .ans summary i{font-style:normal;font-size:20px;line-height:1;transition:transform .3s}
-.qcard .ans[open] summary i{transform:rotate(45deg)}
-.qcard .ans p{font-size:14px;line-height:1.5;margin-top:10px;color:rgba(255,255,255,.92)}
-
-/* changemakers carousel */
-.changemakers{padding:clamp(70px,9vw,110px) 0;background:var(--sand)}
-.row-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:36px;flex-wrap:wrap}
-.row-head h2{font-weight:400;font-size:clamp(32px,3.6vw,48px);line-height:1.05;letter-spacing:-.035em}
-.row-head p{color:var(--ink-2);margin-top:10px;max-width:46ch}
-.row-ctrl{display:flex;gap:8px;align-items:center}
-.arrow{width:44px;height:44px;border-radius:50%;border:1px solid var(--ink);background:none;cursor:pointer;display:grid;place-items:center;color:var(--ink);transition:background .2s,color .2s}
-.arrow:hover{background:var(--ink);color:#fff}
-.arrow svg{width:16px;height:16px}
-.track{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(240px,24vw,320px);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px;padding-left:max(var(--gutter),calc((100vw - var(--max))/2 + var(--gutter)));padding-right:var(--gutter);scroll-padding-left:max(var(--gutter),calc((100vw - var(--max))/2 + var(--gutter)))}
-.track::-webkit-scrollbar{display:none}
-.cm{scroll-snap-align:start;background:#fff;border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line);transition:transform .35s,box-shadow .35s}
-.cm:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(35,30,28,.12)}
-.cm .logo-tile{aspect-ratio:4/3;display:grid;place-items:center;padding:34px;background:#fff;border-bottom:1px solid var(--line)}
-.cm .logo-tile img{max-height:100%;max-width:100%;object-fit:contain}
-.cm .meta{padding:18px 20px 20px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex:1}
-.cm .meta span{font-size:12px;color:var(--clay);font-weight:600;text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:6px}
-.cm h3{font-weight:500;font-size:18px;line-height:1.25;letter-spacing:-.01em}
-.cm .go{flex:none;width:34px;height:34px;border-radius:50%;background:var(--sand);display:grid;place-items:center;transition:background .2s,color .2s}
-.cm:hover .go{background:var(--ink);color:#fff}
-.cm .go svg{width:13px;height:13px}
-
-/* testimonials */
-.voices{padding:clamp(80px,10vw,130px) 0}
-.voices .track{grid-auto-columns:clamp(290px,40vw,520px)}
-.tcard{scroll-snap-align:start;border-radius:var(--radius);background:var(--ink);color:#fff;padding:clamp(26px,3vw,40px);display:flex;flex-direction:column;justify-content:space-between;gap:30px;min-height:380px}
-.tcard:nth-child(2n){background:var(--clay)}
-.tcard blockquote{font-size:clamp(16px,1.3vw,18px);line-height:1.55;color:rgba(255,255,255,.92)}
-.tcard blockquote::before{content:"\201C";display:block;font-size:64px;line-height:.6;font-weight:300;margin-bottom:14px;color:var(--ember)}
-.tcard:nth-child(2n) blockquote::before{color:#fff}
-.tcard footer{display:flex;align-items:center;gap:14px}
-.tcard footer img{width:48px;height:48px;border-radius:10px;background:#fff;padding:6px;object-fit:contain}
-.tcard footer b{display:block;font-weight:500}
-.tcard footer span{font-size:13px;opacity:.75}
-
-/* quote card */
-.quote-sec{padding:clamp(60px,8vw,110px) 0;background:var(--sand);border-radius:28px 28px 0 0}
-.quote-card{position:relative;border-radius:22px;overflow:hidden;color:#fff;text-align:center;padding:clamp(70px,10vw,130px) clamp(22px,6vw,90px);max-width:1100px;margin:0 auto;isolation:isolate}
-.quote-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;object-position:50% 40%}
-.quote-card::after{content:"";position:absolute;inset:0;background:rgba(25,20,18,.55);z-index:-1}
-.quote-card .mark{width:40px;margin:0 auto 26px;opacity:.95}
-.quote-card blockquote{font-weight:400;font-size:clamp(26px,3.6vw,48px);line-height:1.12;letter-spacing:-.03em;max-width:24ch;margin:0 auto}
-.quote-card cite{display:block;margin-top:26px;font-style:normal;font-size:15px;opacity:.85}
-
-/* cta banner */
-.cta-sec{padding:0 0 clamp(60px,8vw,100px);background:var(--sand)}
-.cta-banner{position:relative;border-radius:22px;overflow:hidden;min-height:340px;display:flex;align-items:center;isolation:isolate;color:#fff}
-.cta-banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 30%;z-index:-2}
-.cta-banner::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(25,20,18,.75) 0%,rgba(25,20,18,.2) 60%,rgba(25,20,18,0) 100%);z-index:-1}
-.cta-banner .inner{padding:clamp(28px,5vw,56px);max-width:540px}
-.cta-banner h2{font-weight:400;font-size:clamp(28px,3.2vw,42px);line-height:1.08;letter-spacing:-.03em;margin-bottom:24px}
-.cta-banner .btns{display:flex;gap:10px;flex-wrap:wrap}
-
-/* footer */
-.footer{background:var(--ink);color:rgba(255,255,255,.78);padding:clamp(60px,8vw,96px) 0 32px;font-size:14px}
-.f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr .8fr;gap:clamp(24px,4vw,56px);padding-bottom:56px;border-bottom:1px solid rgba(255,255,255,.12)}
-.footer h4{color:#fff;font-weight:500;font-size:17px;margin-bottom:18px;letter-spacing:-.01em}
-.footer ul{list-style:none;display:grid;gap:10px}
-.footer a:hover{color:#fff}
-.f-brand img{height:40px;width:auto;margin-bottom:18px}
-.f-brand p{max-width:32ch;margin-bottom:18px}
-.f-brand a{color:var(--clay)}
-.btn-linkedin{display:inline-flex;align-items:center;gap:8px;margin-top:22px;height:40px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.3);color:#fff;font-size:14px;font-weight:500;transition:background .2s,color .2s,border-color .2s}
-.btn-linkedin svg{width:13px;height:13px}
-.btn-linkedin:hover{background:#fff;border-color:#fff;color:var(--ink)}
-.f-bottom{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:26px;flex-wrap:wrap;font-size:13px}
-.f-bottom .pill{background:rgba(255,255,255,.08);padding:6px 12px;border-radius:6px}
-.f-bottom .by{display:flex;align-items:center;gap:6px}
-
-/* reveal */
-.rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
-.rv.in{opacity:1;transform:none}
-.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
-
-@media (max-width:1080px){
-  .nav,.header-cta .link{display:none}
-  .menu-btn{display:inline-flex}
-  .f-grid{grid-template-columns:1fr 1fr}
-}
-@media (max-width:860px){
-  .story .grid,.split-head{grid-template-columns:1fr}
-  .collage{max-width:520px}
-  .cards3{grid-template-columns:1fr;gap:14px}
-  .qcard{aspect-ratio:4/4.2}
-  .report-card{grid-template-columns:1fr}
-  .report-card figure{min-height:200px;max-height:240px}
-  .hero-scroll{display:none}
-}
-@media (max-width:560px){
-  .announce{font-size:12px}
-  .header .wrap{height:72px}
-  .header-cta .btn{display:none}
-  .logo img{height:32px}
-  .hero{min-height:680px}
-  .hero-media img{object-position:var(--pos-m,var(--pos))}
-  .f-grid{grid-template-columns:1fr}
-  .stat-row{gap:28px}
-  .pin{width:12px}
-  .stats.in .us-map>img:first-child{opacity:.1}
-}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-  .rv{opacity:1;transform:none}
-  .reveal-text .w{color:var(--ink)}
-}
-</style>
+<link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
 
@@ -304,18 +18,18 @@ a{color:inherit;text-decoration:none}
 
 <header class="header" id="header">
   <div class="wrap">
-    <a class="logo" href="#" aria-label="David D. Dodge Foundation home"><img src="assets/logos/dddf-logo-white.png" alt="David D. Dodge Foundation"></a>
+    <a class="logo" href="./" aria-label="David D. Dodge Foundation home"><img src="assets/logos/dddf-logo-white.png" alt="David D. Dodge Foundation"></a>
     <nav class="nav" aria-label="Primary">
-      <a href="#" aria-current="page">Home</a>
-      <a href="https://davidddodgefoundation.org/about/">About</a>
-      <a href="https://davidddodgefoundation.org/leadership/">Leadership</a>
-      <a href="https://davidddodgefoundation.org/partnerships/">Partnerships</a>
-      <a href="https://davidddodgefoundation.org/meet-the-changemakers/">Changemakers</a>
-      <a href="https://davidddodgefoundation.org/faqs/">FAQs</a>
+      <a href="./" aria-current="page">Home</a>
+      <a href="about.html">About</a>
+      <a href="leadership.html">Leadership</a>
+      <a href="partnerships.html">Partnerships</a>
+      <a href="changemakers.html">Changemakers</a>
+      <a href="faqs.html">FAQs</a>
     </nav>
     <div class="header-cta">
       <a class="link" href="https://davidddodgefoundation.org/2025-impact-report/">Impact report</a>
-      <a class="btn btn-light" href="https://davidddodgefoundation.org/contact-us/">Contact us</a>
+      <a class="btn btn-light" href="contact.html">Contact us</a>
       <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><span></span></button>
     </div>
   </div>
@@ -327,13 +41,13 @@ a{color:inherit;text-decoration:none}
     <button class="drawer-close" id="drawerClose" aria-label="Close menu">&times;</button>
   </div>
   <nav aria-label="Mobile">
-    <a href="#">Home</a>
-    <a href="https://davidddodgefoundation.org/about/">About</a>
-    <a href="https://davidddodgefoundation.org/leadership/">Leadership</a>
-    <a href="https://davidddodgefoundation.org/partnerships/">Partnerships</a>
-    <a href="https://davidddodgefoundation.org/meet-the-changemakers/">Changemakers</a>
-    <a href="https://davidddodgefoundation.org/faqs/">FAQs</a>
-    <a href="https://davidddodgefoundation.org/contact-us/">Contact us</a>
+    <a href="./">Home</a>
+    <a href="about.html">About</a>
+    <a href="leadership.html">Leadership</a>
+    <a href="partnerships.html">Partnerships</a>
+    <a href="changemakers.html">Changemakers</a>
+    <a href="faqs.html">FAQs</a>
+    <a href="contact.html">Contact us</a>
   </nav>
 </div>
 
@@ -396,7 +110,7 @@ a{color:inherit;text-decoration:none}
     <h1>Where human rights <span class="serif-i">matter</span></h1>
     <p>The David D. Dodge Foundation is dedicated to advancing global human rights. Through partnerships with trusted organizations, we provide grants that protect dignity, freedom, and justice worldwide.</p>
     <div class="hero-ctas">
-      <a class="btn btn-light" href="https://davidddodgefoundation.org/leadership/#about">Discover our leadership <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a>
+      <a class="btn btn-light" href="leadership.html#about">Discover our leadership <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a>
       <a class="btn btn-ghost" href="#foundation">Explore now</a>
     </div>
   </div>
@@ -426,7 +140,7 @@ a{color:inherit;text-decoration:none}
         <p>Through targeted grants, we support changemakers working to abolish the death penalty, protect women’s rights in the Middle East and immigrants’ rights in detention centers in the U.S., expand access to education, protect freedom of the press, and bring clean water to communities in need.</p>
         <p>Our mission is rooted in both action and hope—driving meaningful change while inspiring a vision of a world where human rights are universally respected.</p>
       </div>
-      <a class="btn btn-dark" href="https://davidddodgefoundation.org/about/">More about the foundation <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a>
+      <a class="btn btn-dark" href="about.html">More about the foundation <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a>
     </div>
   </div>
 </section>
@@ -512,20 +226,20 @@ a{color:inherit;text-decoration:none}
       <p>Meet the Changemakers supported by the David D. Dodge Foundation.</p>
     </div>
     <div class="row-ctrl">
-      <a class="btn btn-dark" href="https://davidddodgefoundation.org/meet-the-changemakers/">Explore all</a>
+      <a class="btn btn-dark" href="changemakers.html">Explore all</a>
       <button class="arrow" data-scroll="cmTrack" data-dir="-1" aria-label="Previous"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 8H2M7 3 2 8l5 5"/></svg></button>
       <button class="arrow" data-scroll="cmTrack" data-dir="1" aria-label="Next"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h12M9 3l5 5-5 5"/></svg></button>
     </div>
   </div>
   <div class="track" id="cmTrack">
-    <a class="cm" href="https://davidddodgefoundation.org/meet-the-changemakers/#human"><div class="logo-tile"><img src="assets/logos/human-rights-watch.svg" alt="Human Rights Watch logo" loading="lazy"></div><div class="meta"><div><span>Changemaker</span><h3>Human Rights Watch</h3></div><i class="go"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h12M9 3l5 5-5 5"/></svg></i></div></a>
-    <a class="cm" href="https://davidddodgefoundation.org/meet-the-changemakers/#freedom"><div class="logo-tile"><img src="assets/logos/freedom-of-the-press-foundation.svg" alt="Freedom of the Press Foundation logo" loading="lazy"></div><div class="meta"><div><span>Changemaker</span><h3>Freedom of the Press Foundation</h3></div><i class="go"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h12M9 3l5 5-5 5"/></svg></i></div></a>
-    <a class="cm" href="https://davidddodgefoundation.org/meet-the-changemakers/#southern"><div class="logo-tile"><img src="assets/logos/southern-poverty-law-center.svg" alt="Southern Poverty Law Center logo" loading="lazy"></div><div class="meta"><div><span>Changemaker</span><h3>Southern Poverty Law Center</h3></div><i class="go"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h12M9 3l5 5-5 5"/></svg></i></div></a>
-    <a class="cm" href="https://davidddodgefoundation.org/meet-the-changemakers/#death"><div class="logo-tile"><img src="assets/logos/death-penalty-action.svg" alt="Death Penalty Action logo" loading="lazy"></div><div class="meta"><div><span>Changemaker</span><h3>Death Penalty Action</h3></div><i class="go"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h12M9 3l5 5-5 5"/></svg></i></div></a>
-    <a class="cm" href="https://davidddodgefoundation.org/meet-the-changemakers/#razia"><div class="logo-tile"><img src="assets/logos/razias-ray-of-hope-foundation.svg" alt="Razia’s Ray of Hope Foundation logo" loading="lazy"></div><div class="meta"><div><span>Changemaker</span><h3>Razia’s Ray of Hope Foundation</h3></div><i class="go"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h12M9 3l5 5-5 5"/></svg></i></div></a>
-    <a class="cm" href="https://davidddodgefoundation.org/meet-the-changemakers/#project"><div class="logo-tile"><img src="assets/logos/project-sheluka.svg" alt="Project Sheluka logo" loading="lazy"></div><div class="meta"><div><span>Changemaker</span><h3>Project Sheluka</h3></div><i class="go"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h12M9 3l5 5-5 5"/></svg></i></div></a>
-    <a class="cm" href="https://davidddodgefoundation.org/meet-the-changemakers/#project-hope"><div class="logo-tile"><img src="assets/logos/project-hope-to-abolish-the-death-penalty.svg" alt="Project Hope to Abolish the Death Penalty logo" loading="lazy"></div><div class="meta"><div><span>Changemaker</span><h3>Project Hope to Abolish the Death Penalty</h3></div><i class="go"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h12M9 3l5 5-5 5"/></svg></i></div></a>
-    <a class="cm" href="https://davidddodgefoundation.org/meet-the-changemakers/#south"><div class="logo-tile"><img src="assets/logos/south-carolinians-for-alternatives-to-the-death-penalty.svg" alt="South Carolinians for Alternatives to the Death Penalty logo" loading="lazy"></div><div class="meta"><div><span>Changemaker</span><h3>South Carolinians for Alternatives to the Death Penalty</h3></div><i class="go"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h12M9 3l5 5-5 5"/></svg></i></div></a>
+    <a class="cm" href="changemakers.html#human"><div class="logo-tile"><img src="assets/logos/human-rights-watch.svg" alt="Human Rights Watch logo" loading="lazy"></div><div class="meta"><div><span>Changemaker</span><h3>Human Rights Watch</h3></div><i class="go"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h12M9 3l5 5-5 5"/></svg></i></div></a>
+    <a class="cm" href="changemakers.html#freedom"><div class="logo-tile"><img src="assets/logos/freedom-of-the-press-foundation.svg" alt="Freedom of the Press Foundation logo" loading="lazy"></div><div class="meta"><div><span>Changemaker</span><h3>Freedom of the Press Foundation</h3></div><i class="go"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h12M9 3l5 5-5 5"/></svg></i></div></a>
+    <a class="cm" href="changemakers.html#southern"><div class="logo-tile"><img src="assets/logos/southern-poverty-law-center.svg" alt="Southern Poverty Law Center logo" loading="lazy"></div><div class="meta"><div><span>Changemaker</span><h3>Southern Poverty Law Center</h3></div><i class="go"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h12M9 3l5 5-5 5"/></svg></i></div></a>
+    <a class="cm" href="changemakers.html#death"><div class="logo-tile"><img src="assets/logos/death-penalty-action.svg" alt="Death Penalty Action logo" loading="lazy"></div><div class="meta"><div><span>Changemaker</span><h3>Death Penalty Action</h3></div><i class="go"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h12M9 3l5 5-5 5"/></svg></i></div></a>
+    <a class="cm" href="changemakers.html#razia"><div class="logo-tile"><img src="assets/logos/razias-ray-of-hope-foundation.svg" alt="Razia’s Ray of Hope Foundation logo" loading="lazy"></div><div class="meta"><div><span>Changemaker</span><h3>Razia’s Ray of Hope Foundation</h3></div><i class="go"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h12M9 3l5 5-5 5"/></svg></i></div></a>
+    <a class="cm" href="changemakers.html#project"><div class="logo-tile"><img src="assets/logos/project-sheluka.svg" alt="Project Sheluka logo" loading="lazy"></div><div class="meta"><div><span>Changemaker</span><h3>Project Sheluka</h3></div><i class="go"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h12M9 3l5 5-5 5"/></svg></i></div></a>
+    <a class="cm" href="changemakers.html#project-hope"><div class="logo-tile"><img src="assets/logos/project-hope-to-abolish-the-death-penalty.svg" alt="Project Hope to Abolish the Death Penalty logo" loading="lazy"></div><div class="meta"><div><span>Changemaker</span><h3>Project Hope to Abolish the Death Penalty</h3></div><i class="go"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h12M9 3l5 5-5 5"/></svg></i></div></a>
+    <a class="cm" href="changemakers.html#south"><div class="logo-tile"><img src="assets/logos/south-carolinians-for-alternatives-to-the-death-penalty.svg" alt="South Carolinians for Alternatives to the Death Penalty logo" loading="lazy"></div><div class="meta"><div><span>Changemaker</span><h3>South Carolinians for Alternatives to the Death Penalty</h3></div><i class="go"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h12M9 3l5 5-5 5"/></svg></i></div></a>
   </div>
 </section>
 
@@ -581,8 +295,8 @@ a{color:inherit;text-decoration:none}
       <div class="inner">
         <h2>Ready to stand with us for dignity, freedom, and justice?</h2>
         <div class="btns">
-          <a class="btn btn-light" href="https://davidddodgefoundation.org/contact-us/">Get in touch</a>
-          <a class="btn btn-ghost" href="https://davidddodgefoundation.org/partnerships/">Partnerships</a>
+          <a class="btn btn-light" href="contact.html">Get in touch</a>
+          <a class="btn btn-ghost" href="partnerships.html">Partnerships</a>
         </div>
       </div>
     </div>
@@ -603,113 +317,42 @@ a{color:inherit;text-decoration:none}
       <div>
         <h4>Changemakers</h4>
         <ul>
-          <li><a href="https://davidddodgefoundation.org/meet-the-changemakers/#human">Human Rights Watch</a></li>
-          <li><a href="https://davidddodgefoundation.org/meet-the-changemakers/#freedom">Freedom of the Press Foundation</a></li>
-          <li><a href="https://davidddodgefoundation.org/meet-the-changemakers/#southern">Southern Poverty Law Center</a></li>
-          <li><a href="https://davidddodgefoundation.org/meet-the-changemakers/#death">Death Penalty Action</a></li>
+          <li><a href="changemakers.html#human">Human Rights Watch</a></li>
+          <li><a href="changemakers.html#freedom">Freedom of the Press Foundation</a></li>
+          <li><a href="changemakers.html#southern">Southern Poverty Law Center</a></li>
+          <li><a href="changemakers.html#death">Death Penalty Action</a></li>
         </ul>
       </div>
       <div>
         <h4>&nbsp;</h4>
         <ul>
-          <li><a href="https://davidddodgefoundation.org/meet-the-changemakers/#razia">Razia’s Ray of Hope Foundation</a></li>
-          <li><a href="https://davidddodgefoundation.org/meet-the-changemakers/#project">Project Sheluka</a></li>
-          <li><a href="https://davidddodgefoundation.org/meet-the-changemakers/#project-hope">Project Hope to Abolish the Death Penalty</a></li>
-          <li><a href="https://davidddodgefoundation.org/meet-the-changemakers/#south">South Carolinians for Alternatives to the Death Penalty</a></li>
+          <li><a href="changemakers.html#razia">Razia’s Ray of Hope Foundation</a></li>
+          <li><a href="changemakers.html#project">Project Sheluka</a></li>
+          <li><a href="changemakers.html#project-hope">Project Hope to Abolish the Death Penalty</a></li>
+          <li><a href="changemakers.html#south">South Carolinians for Alternatives to the Death Penalty</a></li>
         </ul>
       </div>
       <div>
         <h4>Our site</h4>
         <ul>
-          <li><a href="#">Home</a></li>
-          <li><a href="https://davidddodgefoundation.org/about/">About</a></li>
-          <li><a href="https://davidddodgefoundation.org/leadership/">Leadership</a></li>
-          <li><a href="https://davidddodgefoundation.org/partnerships/">Partnerships</a></li>
-          <li><a href="https://davidddodgefoundation.org/meet-the-changemakers/">Changemakers</a></li>
-          <li><a href="https://davidddodgefoundation.org/faqs/">FAQs</a></li>
-          <li><a href="https://davidddodgefoundation.org/contact-us/">Contact</a></li>
+          <li><a href="./">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="leadership.html">Leadership</a></li>
+          <li><a href="partnerships.html">Partnerships</a></li>
+          <li><a href="changemakers.html">Changemakers</a></li>
+          <li><a href="faqs.html">FAQs</a></li>
+          <li><a href="contact.html">Contact</a></li>
         </ul>
       </div>
     </div>
     <div class="f-bottom">
       <span class="pill">Established 2018</span>
       <span>© 2026 All Rights Reserved.</span>
-      <span class="by">Visibility by <a href="https://renewww.com/">Renewww</a></span>
+      <span class="by">Visibility by <a href="https://renewww.com/?utm_source=davidddodgefoundation.org&amp;utm_medium=referral&amp;utm_campaign=client_website_footer&amp;utm_content=website_credit">Renewww</a></span>
     </div>
   </div>
 </footer>
 
-<script>
-(function(){
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // header: fixed + dark after the hero starts scrolling
-  var header = document.getElementById('header');
-  function onScroll(){
-    var fixed = window.scrollY > 120;
-    header.classList.toggle('is-fixed', fixed);
-    header.style.top = fixed ? '' : document.querySelector('.announce').offsetHeight + 'px';
-    if(!reduce){
-      var band = document.getElementById('bandBg');
-      var r = band.parentElement.getBoundingClientRect();
-      if(r.bottom > 0 && r.top < innerHeight){ band.style.transform = 'translateY(' + ((r.top - innerHeight/2) * -0.12) + 'px)'; }
-    }
-    revealWords();
-  }
-
-  // mobile drawer
-  var drawer = document.getElementById('drawer'), btn = document.getElementById('menuBtn');
-  function setMenu(open){ drawer.classList.toggle('open', open); drawer.setAttribute('aria-hidden', !open); btn.setAttribute('aria-expanded', open); document.body.style.overflow = open ? 'hidden' : ''; }
-  btn.addEventListener('click', function(){ setMenu(true); });
-  document.getElementById('drawerClose').addEventListener('click', function(){ setMenu(false); });
-  drawer.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ setMenu(false); }); });
-
-  // fade-up reveals
-  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); }, {threshold:.15, rootMargin:'0px 0px -40px 0px'});
-  document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
-
-  // stats: pins + count-up
-  var stats = document.getElementById('stats');
-  new IntersectionObserver(function(es, o){ es.forEach(function(e){ if(!e.isIntersecting) return; stats.classList.add('in'); o.disconnect();
-    if(reduce) return;
-    stats.querySelectorAll('[data-count]').forEach(function(n){ var to = +n.dataset.count, t0 = null;
-      (function step(t){ t0 = t0 || t; var p = Math.min(1, (t - t0) / 1600); n.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if(p < 1) requestAnimationFrame(step); })(performance.now()); });
-  }); }, {threshold:.35}).observe(stats);
-
-  // scroll-linked word highlight (inspired by the reference "Our story" block)
-  var words = [];
-  document.querySelectorAll('#revealText p').forEach(function(p){
-    var walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT), nodes = [], n;
-    while((n = walker.nextNode())) nodes.push(n);
-    nodes.forEach(function(node){
-      var frag = document.createDocumentFragment();
-      node.textContent.split(/(\s+)/).forEach(function(part){
-        if(!part) return;
-        if(/^\s+$/.test(part)){ frag.appendChild(document.createTextNode(part)); return; }
-        var s = document.createElement('span'); s.className = 'w'; s.textContent = part; frag.appendChild(s); words.push(s);
-      });
-      node.parentNode.replaceChild(frag, node);
-    });
-  });
-  var box = document.getElementById('revealText');
-  function revealWords(){
-    if(reduce){ words.forEach(function(w){ w.classList.add('on'); }); return; }
-    var r = box.getBoundingClientRect();
-    var p = (innerHeight * 0.85 - r.top) / (r.height + innerHeight * 0.35);
-    var k = Math.round(Math.max(0, Math.min(1, p)) * words.length);
-    words.forEach(function(w, i){ w.classList.toggle('on', i < k); });
-  }
-
-  // carousels
-  document.querySelectorAll('[data-scroll]').forEach(function(b){
-    b.addEventListener('click', function(){ var t = document.getElementById(b.dataset.scroll), card = t.firstElementChild;
-      t.scrollBy({left: (card.getBoundingClientRect().width + 18) * +b.dataset.dir, behavior: reduce ? 'auto' : 'smooth'}); });
-  });
-
-  addEventListener('scroll', onScroll, {passive:true});
-  addEventListener('resize', onScroll);
-  onScroll();
-})();
-</script>
+<script src="assets/js/site.js"></script>
 </body>
 </html>
