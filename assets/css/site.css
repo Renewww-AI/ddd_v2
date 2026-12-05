@@ -130,18 +130,47 @@ a{color:inherit;text-decoration:none}
 /* stats */
 .stats{position:relative;padding:clamp(90px,12vw,170px) 0;text-align:center;overflow:hidden;background:var(--sand);display:flex;flex-direction:column;justify-content:center;min-height:calc(min(960px,94vw) * 610 / 975 + 100px)}
 .stats::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(187,144,122,.22) 1.4px,transparent 1.5px);background-size:14px 14px;-webkit-mask-image:radial-gradient(ellipse 70% 65% at 50% 50%,#000 20%,transparent 70%);mask-image:radial-gradient(ellipse 70% 65% at 50% 50%,#000 20%,transparent 70%)}
-.us-map{position:absolute;left:50%;top:50%;width:min(960px,94vw);aspect-ratio:975/610;transform:translate(-50%,-50%);pointer-events:none}
+.us-map{position:absolute;left:50%;top:50%;width:min(960px,94vw);aspect-ratio:975/610;transform:translate(-50%,-50%);pointer-events:none;z-index:2} /* map + pins sit above the stats text */
 .us-map>img:first-child{width:100%;height:100%;opacity:0;transition:opacity 1.4s ease}
 .stats.in .us-map>img:first-child{opacity:.14}
-.pin{position:absolute;width:22px;opacity:0;transform:translate(-50%,-130%);transition:opacity .6s,transform .6s}
-.stats.in .pin{opacity:1;transform:translate(-50%,-100%)}
-.stats .wrap{position:relative}
-.stats h2{font-weight:400;font-size:clamp(64px,11vw,168px);line-height:.9;letter-spacing:-.06em}
+/* map pins with hover cards */
+.mp{position:absolute;width:28.5px;padding:0;border:0;background:none;cursor:pointer;pointer-events:auto;opacity:0;transform:translate(-50%,-130%);transition:opacity .6s,transform .6s;transition-delay:var(--d,0s)}
+.stats.in .mp{opacity:1;transform:translate(-50%,-100%)}
+.mp>img{display:block;width:100%;height:auto;transition:transform .25s ease;transform-origin:50% 100%}
+.mp:hover>img,.mp:focus-visible>img,.mp.open>img{transform:scale(1.25)}
+.mp:focus-visible{outline:none}
+.mp:focus-visible>img{filter:drop-shadow(0 0 0 2px var(--clay,#bb907a))}
+.mp.hq>img{filter:brightness(.45) saturate(1.2)}
+.mp-card{position:absolute;bottom:calc(100% + 10px);left:50%;width:max-content;max-width:240px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:14px 16px;text-align:left;background:#fff;color:var(--ink);border-radius:14px;box-shadow:0 14px 36px rgba(35,30,28,.18),0 2px 6px rgba(35,30,28,.08);opacity:0;visibility:hidden;transform:translate(-50%,6px);transition:opacity .2s,transform .2s,visibility .2s;pointer-events:none}
+.mp-card::after{content:"";position:absolute;top:100%;left:50%;margin-left:-7px;border:7px solid transparent;border-top-color:#fff}
+.mp.l .mp-card{left:-8px;transform:translateY(6px)}.mp.l .mp-card::after{left:19px}
+.mp.r .mp-card{left:auto;right:-8px;transform:translateY(6px)}.mp.r .mp-card::after{left:auto;right:12px}
+.mp:hover .mp-card,.mp:focus-visible .mp-card,.mp.open .mp-card{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.mp.l:hover .mp-card,.mp.l:focus-visible .mp-card,.mp.l.open .mp-card,.mp.r:hover .mp-card,.mp.r:focus-visible .mp-card,.mp.r.open .mp-card{transform:none}
+.mp-card img{height:30px;width:auto;max-width:170px;object-fit:contain;object-position:left center}
+.mp-card b{font-size:15px;font-weight:500;line-height:1.25;letter-spacing:-.01em}
+.mp-card span{font-size:13px;color:var(--ink-2);line-height:1.2}
+.mp.hq .mp-card{background:var(--ink)}.mp.hq .mp-card::after{border-top-color:var(--ink)}
+.mp.hq .mp-card b{color:#fff}.mp.hq .mp-card span{color:rgba(255,255,255,.7)}
+.mp-card i{font-style:normal;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--clay,#bb907a)}
+.stats .wrap{position:relative;z-index:1;pointer-events:none}
+.stats h2{font-weight:400;font-size:clamp(68px,13vw,200px);line-height:.9;letter-spacing:-.06em;color:rgba(35,30,28,.2)}
 .stats .sub{font-size:17px;margin:20px auto 0;max-width:46ch;color:var(--ink-2)}
 .stat-row{display:flex;justify-content:center;gap:clamp(24px,6vw,90px);margin-top:56px;flex-wrap:wrap}
 .stat-row div{text-align:center}
 .stat-row b{display:block;font-weight:400;font-size:clamp(34px,4vw,52px);letter-spacing:-.04em;line-height:1}
 .stat-row > div > span{font-size:14px;color:var(--muted)}
+/* Desktop: lay the stats text out on the map's own box so it clears the pins.
+   Headline + sub text centred in the middle band of the map (headline bottom at 49%, sub from 54%),
+   stat row centred at 80% via negative margin, not transform, which .rv.in resets (between the Montgomery and West Palm Beach pins). */
+@media (min-width:861px){
+  /* equal white space above and below the map */
+  .stats{padding:clamp(90px,9vw,120px) 0;min-height:0}
+  .stats .wrap{width:min(960px,94vw);max-width:none;padding:0;aspect-ratio:975/610;margin:0 auto}
+  .stats h2{position:absolute;left:-10%;right:-10%;bottom:51%;margin:0}
+  .stats .sub{position:absolute;left:0;right:0;top:54%;margin:0 auto}
+  .stats .stat-row{position:absolute;left:0;right:0;top:80%;margin:-37px 0 0}
+}
 
 /* impact band */
 .band{position:relative;color:#fff;text-align:center;padding:clamp(90px,11vw,150px) 0;overflow:hidden}
@@ -276,7 +305,8 @@ a{color:inherit;text-decoration:none}
   .hero-media img{object-position:var(--pos-m,var(--pos))}
   .f-grid{grid-template-columns:1fr}
   .stat-row{gap:28px}
-  .pin{width:12px}
+  .mp{width:17px}
+  .mp-card{max-width:200px;padding:12px 14px}.mp-card img{height:24px}
   .stats.in .us-map>img:first-child{opacity:.1}
 }
 @media (prefers-reduced-motion:reduce){

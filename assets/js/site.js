@@ -38,6 +38,12 @@
     }); }, {threshold:.35}).observe(stats);
   });
 
+  // map pins: tap/click toggles the card (hover and keyboard focus are handled in CSS)
+  var pins = document.querySelectorAll('.mp');
+  pins.forEach(function(p){ p.addEventListener('click', function(ev){ ev.stopPropagation(); var on = !p.classList.contains('open');
+    pins.forEach(function(q){ q.classList.remove('open'); }); if(on) p.classList.add('open'); }); });
+  if(pins.length) document.addEventListener('click', function(){ pins.forEach(function(q){ q.classList.remove('open'); }); });
+
   // scroll-linked word highlight (homepage story block)
   var words = [], box = document.getElementById('revealText');
   if(box){
