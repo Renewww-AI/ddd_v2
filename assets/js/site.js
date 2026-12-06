@@ -109,3 +109,6 @@
   addEventListener('resize', onScroll);
   onScroll();
 })();
+
+/* Footer copyright year: always the current year */
+document.querySelectorAll('[data-year]').forEach(function(el){ el.textContent = new Date().getFullYear(); });
