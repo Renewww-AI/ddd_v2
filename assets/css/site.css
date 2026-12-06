@@ -272,9 +272,9 @@ a{color:inherit;text-decoration:none}
 .f-brand a{color:var(--clay)}
 .btn-email{display:inline-flex;align-items:center;gap:8px;margin-top:22px;height:40px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.3);color:#fff;font-size:14px;font-weight:500;transition:background .2s,color .2s,border-color .2s}
 .btn-email svg{width:13px;height:13px}
-.btn-email:hover{background:#fff;border-color:#fff;color:var(--ink)}
+.footer .btn-email:hover,.footer .btn-email:focus-visible{background:#fff;border-color:#fff;color:#6b3d24}
 .f-bottom{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:26px;flex-wrap:wrap;font-size:13px}
-.f-bottom .pill{background:rgba(255,255,255,.08);padding:6px 12px;border-radius:6px}
+.f-bottom .pill{background:rgba(255,255,255,.08);padding:6px 12px;border-radius:6px;letter-spacing:.03em}
 .f-bottom .by{display:flex;align-items:center;gap:6px}
 
 /* reveal */
